@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>イベントの基本</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-white px-4 text-slate-800">
+    <main class="mx-auto w-full max-w-4xl space-y-6 py-6">
+
+        <!-- ヘッダー -->
+        <header class="rounded-2xl bg-sky-600 px-6 py-8 text-white shadow-xl">
+            <p class="text-xs font-semibold uppercase tracking-widest opacity-80">Lesson 08-1</p>
+            <h1 class="mt-1 text-3xl font-bold">イベントの基本</h1>
+            <p class="mt-2 text-sm opacity-90">addEventListener() を使って、クリックやキー入力など、ユーザーの操作に反応するプログラムを書きます。</p>
+        </header>
+
+        <!-- イベントとは -->
+        <section class="rounded-2xl bg-white p-6 shadow">
+            <h2 class="text-lg font-bold">イベントとは</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                「クリックした」「キーを押した」「ページの読み込みが終わった」など、ブラウザで<strong>何かの操作や出来事が起きること</strong>を
+                <strong>イベント（Event）</strong>といいます。
+                イベントを監視する仕組みを<strong>イベントリスナー</strong>、イベントが起きたときに実行される関数を<strong>イベントハンドラ</strong>といいます。
+            </p>
+            <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                <div class="rounded-xl bg-sky-50 p-4 text-center"><p class="text-xs text-sky-700">1. 操作する</p><p class="mt-1 font-bold">ボタンをクリック</p></div>
+                <div class="rounded-xl bg-sky-50 p-4 text-center"><p class="text-xs text-sky-700">2. イベント発生</p><p class="mt-1 font-bold">click</p></div>
+                <div class="rounded-xl bg-sky-50 p-4 text-center"><p class="text-xs text-sky-700">3. 関数が実行</p><p class="mt-1 font-bold">登録した関数</p></div>
+            </div>
+<div class="mt-5 overflow-hidden rounded-xl border border-slate-200"><table class="w-full text-sm"><thead class="bg-slate-50 text-left text-slate-500"><tr><th class="px-4 py-2 font-medium">イベント名</th><th class="px-4 py-2 font-medium">いつ起きるか</th></tr></thead><tbody class="divide-y divide-slate-100"><tr><td class="px-4 py-2 font-mono text-xs">click</td><td class="px-4 py-2">クリックされたとき</td></tr><tr><td class="px-4 py-2 font-mono text-xs">dblclick</td><td class="px-4 py-2">ダブルクリックされたとき</td></tr><tr><td class="px-4 py-2 font-mono text-xs">mouseover</td><td class="px-4 py-2">マウスが要素に入ったとき</td></tr><tr><td class="px-4 py-2 font-mono text-xs">mouseout</td><td class="px-4 py-2">マウスが要素から出たとき</td></tr><tr><td class="px-4 py-2 font-mono text-xs">input</td><td class="px-4 py-2">値が入力されたとき</td></tr><tr><td class="px-4 py-2 font-mono text-xs">change</td><td class="px-4 py-2">内容が確定したとき</td></tr><tr><td class="px-4 py-2 font-mono text-xs">keydown</td><td class="px-4 py-2">キーが押されたとき</td></tr><tr><td class="px-4 py-2 font-mono text-xs">submit</td><td class="px-4 py-2">フォームが送信されたとき</td></tr><tr><td class="px-4 py-2 font-mono text-xs">focus</td><td class="px-4 py-2">要素が選択されたとき</td></tr><tr><td class="px-4 py-2 font-mono text-xs">scroll</td><td class="px-4 py-2">スクロールされたとき</td></tr><tr><td class="px-4 py-2 font-mono text-xs">load</td><td class="px-4 py-2">ページが読み込まれたとき</td></tr></tbody></table></div>
+            <p class="mt-3 text-xs text-slate-400">他にもたくさんあります。必要になったら調べてみましょう。</p>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow">
+            <h2 class="text-lg font-bold">1. addEventListener() の書き方</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600"><code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">要素.addEventListener("イベント名", 関数)</code> で、<strong>その要素にイベントを登録</strong>します。イベントが起きると、登録した関数（イベントハンドラ）が実行されます。</p>
+            <pre class="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100"><code>要素.addEventListener(<span class="text-emerald-300">"イベント名"</span>, <span class="text-emerald-300">関数</span>);</code></pre>
+            <div class="mt-5 overflow-hidden rounded-xl border border-slate-200"><table class="w-full text-sm"><thead class="bg-slate-50 text-left text-slate-500"><tr><th class="px-4 py-2 font-medium">引数</th><th class="px-4 py-2 font-medium">意味</th><th class="px-4 py-2 font-medium">例</th></tr></thead><tbody class="divide-y divide-slate-100"><tr><td class="px-4 py-2 font-mono text-xs">1つ目：イベント名</td><td class="px-4 py-2">どの操作に反応するか（<code>on</code> は付けない）</td><td class="px-4 py-2">"click"、"mouseover"、"keydown"</td></tr><tr><td class="px-4 py-2 font-mono text-xs">2つ目：関数</td><td class="px-4 py-2">イベントが起きたときに実行する関数</td><td class="px-4 py-2">() =&gt; { ... }</td></tr></tbody></table></div>
+            <p class="mt-5 text-sm leading-relaxed text-slate-600">ボタンをクリックしたら、数字を増やしてみましょう。次の<strong>3ステップ</strong>で書きます。</p>
+            <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-5"><p id="counterText" class="rounded-xl bg-slate-50 px-4 py-6 text-center text-4xl font-bold">0</p>
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                    <button id="countButton" class="rounded-xl bg-sky-600 py-3 text-sm font-bold text-white hover:bg-sky-700 active:scale-95">+1 する</button>
+                    <button id="resetButton" class="rounded-xl bg-slate-100 py-3 text-sm font-bold text-slate-700 hover:bg-slate-200 active:scale-95">リセット</button>
+                </div></div>
+            <pre class="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100"><code><span class="text-slate-500">// ① 要素を取得する</span>
+<span class="text-sky-300">const</span> counterText = document.getElementById(<span class="text-emerald-300">"counterText"</span>);
+<span class="text-sky-300">const</span> countButton = document.getElementById(<span class="text-emerald-300">"countButton"</span>);
+<span class="text-sky-300">let</span> count = 0;
+
+<span class="text-slate-500">// ② イベント名と、実行する関数を登録する</span>
+countButton.addEventListener(<span class="text-emerald-300">"click"</span>, () =&gt; {
+    <span class="text-slate-500">// ③ クリックされたときの処理</span>
+    count++;
+    counterText.textContent = count;
+});</code></pre>
+            <p class="mt-5 rounded-xl border border-sky-200 bg-sky-50 text-sky-800 px-4 py-3 text-xs leading-relaxed">HTML 側のボタンは <code class="font-mono">&lt;button id="countButton"&gt;</code> だけです。<strong>HTML には動きを書かず、動きは JavaScript だけに書きます。</strong></p>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow">
+            <h2 class="text-lg font-bold">2. 関数の渡し方</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">2つ目の引数には、<strong>アロー関数をその場で書く</strong>方法と、<strong>名前を付けた関数を渡す</strong>方法があります。</p>
+            <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-5"><div class="grid grid-cols-2 gap-2">
+                    <button id="arrowButton" class="rounded-xl bg-sky-100 py-3 text-sm font-bold text-sky-900 hover:bg-sky-200 active:scale-95">アロー関数</button>
+                    <button id="namedButton" class="rounded-xl bg-sky-100 py-3 text-sm font-bold text-sky-900 hover:bg-sky-200 active:scale-95">名前付き関数</button>
+                </div>
+                <p id="greetLog" class="mt-3 min-h-6 text-sm text-slate-500"></p></div>
+            <pre class="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100"><code><span class="text-slate-500">// ① アロー関数をその場で書く</span>
+arrowButton.addEventListener(<span class="text-emerald-300">"click"</span>, () =&gt; {
+    greetLog.textContent = <span class="text-emerald-300">"アロー関数が実行されました"</span>;
+});
+
+<span class="text-slate-500">// ② 名前を付けた関数を渡す</span>
+<span class="text-sky-300">function</span> showNamed() {
+    greetLog.textContent = <span class="text-emerald-300">"名前付き関数が実行されました"</span>;
+}
+namedButton.addEventListener(<span class="text-emerald-300">"click"</span>, showNamed);   <span class="text-slate-500">// ← () を付けない</span></code></pre>
+            <p class="mt-5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 px-4 py-3 text-xs leading-relaxed">名前付き関数を渡すときは <code class="font-mono">showNamed</code> と書き、<strong>カッコ <code>()</code> を付けません</strong>。<code class="font-mono">showNamed()</code> と書くと、登録した時点で関数が実行されてしまい、クリックしても動きません。</p>
+            <p class="mt-5 rounded-xl border border-sky-200 bg-sky-50 text-sky-800 px-4 py-3 text-xs leading-relaxed">短い処理はアロー関数、長い処理や何度も使う処理は名前付き関数、と使い分けます。</p>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow">
+            <h2 class="text-lg font-bold">3. mouseover / mouseout（マウスの出入り）</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600"><code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">mouseover</code> は<strong>マウスカーソルが要素に入ったとき</strong>、<code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">mouseout</code> は<strong>要素から出たとき</strong>に実行されます。</p>
+            <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-5"><div id="hoverBox" class="rounded-xl bg-slate-100 px-4 py-10 text-center font-bold">ここにマウスを乗せてください</div></div>
+            <pre class="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100"><code><span class="text-sky-300">const</span> hoverBox = document.getElementById(<span class="text-emerald-300">"hoverBox"</span>);
+
+hoverBox.addEventListener(<span class="text-emerald-300">"mouseover"</span>, () =&gt; {
+    hoverBox.textContent = <span class="text-emerald-300">"マウスが入りました！"</span>;
+    hoverBox.style.backgroundColor = <span class="text-emerald-300">"#fde68a"</span>;
+});
+
+hoverBox.addEventListener(<span class="text-emerald-300">"mouseout"</span>, () =&gt; {
+    hoverBox.textContent = <span class="text-emerald-300">"ここにマウスを乗せてください"</span>;
+    hoverBox.style.backgroundColor = <span class="text-emerald-300">"#f1f5f9"</span>;
+});</code></pre>
+            <p class="mt-5 rounded-xl border border-sky-200 bg-sky-50 text-sky-800 px-4 py-3 text-xs leading-relaxed">1つの要素に、<strong>違うイベントを複数</strong>登録できます。</p>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow">
+            <h2 class="text-lg font-bold">4. input / change（入力）</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">テキストを入力するとき、<code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">input</code> は<strong>1文字入力するたび</strong>、<code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">change</code> は<strong>入力を確定したとき</strong>（Enter を押す、または別の場所をクリックする）に実行されます。</p>
+            <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-5"><input id="nameInput" type="text" placeholder="名前を入力" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm">
+                <p id="inputLog" class="mt-3 min-h-6 text-sm text-slate-500"></p>
+                <p id="changeLog" class="min-h-6 text-sm text-slate-500"></p></div>
+            <pre class="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100"><code><span class="text-sky-300">const</span> nameInput = document.getElementById(<span class="text-emerald-300">"nameInput"</span>);
+
+nameInput.addEventListener(<span class="text-emerald-300">"input"</span>, () =&gt; {
+    inputLog.textContent = <span class="text-emerald-300">`input：${nameInput.value}`</span>;
+});
+
+nameInput.addEventListener(<span class="text-emerald-300">"change"</span>, () =&gt; {
+    changeLog.textContent = <span class="text-emerald-300">`change：${nameInput.value}`</span>;
+});</code></pre>
+            <div class="mt-5 overflow-hidden rounded-xl border border-slate-200"><table class="w-full text-sm"><thead class="bg-slate-50 text-left text-slate-500"><tr><th class="px-4 py-2 font-medium">イベント</th><th class="px-4 py-2 font-medium">実行されるタイミング</th></tr></thead><tbody class="divide-y divide-slate-100"><tr><td class="px-4 py-2 font-mono text-xs">input</td><td class="px-4 py-2">1文字入力するたび</td></tr><tr><td class="px-4 py-2 font-mono text-xs">change</td><td class="px-4 py-2">入力が確定したとき</td></tr></tbody></table></div>
+            <p class="mt-5 rounded-xl border border-sky-200 bg-sky-50 text-sky-800 px-4 py-3 text-xs leading-relaxed">入力された文字は、<code class="font-mono">要素.value</code> で読み取れます。</p>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow">
+            <h2 class="text-lg font-bold">5. keydown（キーボード）</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600"><code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">keydown</code> は<strong>キーが押されたとき</strong>に実行されます。キーボードのイベントは、ページ全体を表す <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">document</code> に登録します。<strong>← →</strong> キーを押してみましょう。</p>
+            <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-5"><div class="relative h-12 rounded-lg bg-slate-50">
+                    <div id="player" class="absolute top-2 h-8 w-8 rounded-full bg-sky-600" style="left:120px"></div>
+                </div>
+                <p id="keyLog" class="mt-3 text-sm text-slate-500">押したキー：</p></div>
+            <pre class="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100"><code>document.addEventListener(<span class="text-emerald-300">"keydown"</span>, (event) =&gt; {
+    keyLog.textContent = <span class="text-emerald-300">`押したキー：${event.key}`</span>;
+
+    <span class="text-sky-300">if</span> (event.key === <span class="text-emerald-300">"ArrowLeft"</span>)  playerX -= 20;
+    <span class="text-sky-300">if</span> (event.key === <span class="text-emerald-300">"ArrowRight"</span>) playerX += 20;
+
+    player.style.left = `${playerX}px`;
+});</code></pre>
+            <p class="mt-5 rounded-xl border border-sky-200 bg-sky-50 text-sky-800 px-4 py-3 text-xs leading-relaxed">関数の引数 <code class="font-mono">event</code> に、<strong>イベントの情報</strong>が入っています。<code class="font-mono">event.key</code> は、押されたキーの名前です。</p>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow">
+            <h2 class="text-lg font-bold">6. イベントオブジェクト</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">関数の引数を1つ受け取ると、<strong>発生したイベントの情報</strong>が入っています。慣習として <code>event</code>（または <code>e</code>）という名前を使います。</p>
+            <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-5"><div class="grid grid-cols-3 gap-2">
+                    <button id="btnA" class="eventBtn rounded-xl bg-sky-100 py-3 text-sm font-bold text-sky-900 hover:bg-sky-200 active:scale-95">ボタンA</button>
+                    <button id="btnB" class="eventBtn rounded-xl bg-sky-100 py-3 text-sm font-bold text-sky-900 hover:bg-sky-200 active:scale-95">ボタンB</button>
+                    <button id="btnC" class="eventBtn rounded-xl bg-sky-100 py-3 text-sm font-bold text-sky-900 hover:bg-sky-200 active:scale-95">ボタンC</button>
+                </div>
+                <p id="eventLog" class="mt-3 min-h-6 text-sm text-slate-500"></p></div>
+            <pre class="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100"><code><span class="text-sky-300">function</span> handleClick(event) {
+    eventLog.textContent = <span class="text-emerald-300">`押されたのは ${event.target.id}、イベントの種類は ${event.type}`</span>;
+}
+
+<span class="text-slate-500">// 3つのボタンに、同じ関数を登録する</span>
+document.querySelectorAll(<span class="text-emerald-300">".eventBtn"</span>).forEach((btn) =&gt; {
+    btn.addEventListener(<span class="text-emerald-300">"click"</span>, handleClick);
+});</code></pre>
+            <div class="mt-5 overflow-hidden rounded-xl border border-slate-200"><table class="w-full text-sm"><thead class="bg-slate-50 text-left text-slate-500"><tr><th class="px-4 py-2 font-medium">プロパティ</th><th class="px-4 py-2 font-medium">意味</th></tr></thead><tbody class="divide-y divide-slate-100"><tr><td class="px-4 py-2 font-mono text-xs">event.target</td><td class="px-4 py-2">イベントが起きた要素（押されたボタンなど）</td></tr><tr><td class="px-4 py-2 font-mono text-xs">event.type</td><td class="px-4 py-2">イベントの種類（"click" など）</td></tr><tr><td class="px-4 py-2 font-mono text-xs">event.key</td><td class="px-4 py-2">押されたキー（キーボードイベントのとき）</td></tr></tbody></table></div>
+            <p class="mt-5 rounded-xl border border-sky-200 bg-sky-50 text-sky-800 px-4 py-3 text-xs leading-relaxed"><code class="font-mono">querySelectorAll()</code> と <code class="font-mono">forEach()</code> を組み合わせると、<strong>たくさんの要素に同じイベントをまとめて登録</strong>できます。</p>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow">
+            <h2 class="text-lg font-bold">7. 複数のリスナーを登録</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">同じ要素の<strong>同じイベントに、複数の処理を登録</strong>できます。登録した順番に実行されます。</p>
+            <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-5"><button id="multiButton" class="w-full rounded-xl bg-sky-600 py-3 text-sm font-bold active:scale-95 text-white">クリック</button>
+                <p id="multiLog" class="mt-3 min-h-6 text-sm text-slate-500"></p></div>
+            <pre class="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100"><code>multiButton.addEventListener(<span class="text-emerald-300">"click"</span>, () =&gt; {
+    multiCount++;
+    multiLog.textContent = <span class="text-emerald-300">`クリック ${multiCount} 回目`</span>;
+});
+
+<span class="text-slate-500">// 同じ click に、もう1つ登録（色を切り替える）</span>
+multiButton.addEventListener(<span class="text-emerald-300">"click"</span>, () =&gt; {
+    multiButton.classList.toggle(<span class="text-emerald-300">"bg-emerald-600"</span>);
+    multiButton.classList.toggle(<span class="text-emerald-300">"bg-sky-600"</span>);
+});</code></pre>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow">
+            <h2 class="text-lg font-bold">HTML に書く方法は非推奨</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">古いコードでは、HTML タグの中に <code>onclick</code> などを直接書く方法がよく見られます。<strong>この方法は非推奨</strong>なので、新しく書くコードでは使わないようにしましょう。</p>
+            <pre class="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100"><code><span class="text-slate-500">&lt;!-- 非推奨：HTML の中に JavaScript を書いている --&gt;</span>
+&lt;button onclick=<span class="text-emerald-300">"countUp()"</span>&gt;+1 する&lt;/button&gt;
+
+<span class="text-slate-500">&lt;!-- 推奨：HTML には書かず、JavaScript で登録する --&gt;</span>
+&lt;button id=<span class="text-emerald-300">"countButton"</span>&gt;+1 する&lt;/button&gt;</code></pre>
+            <div class="mt-5 overflow-hidden rounded-xl border border-slate-200"><table class="w-full text-sm"><thead class="bg-slate-50 text-left text-slate-500"><tr><th class="px-4 py-2 font-medium"></th><th class="px-4 py-2 font-medium">onclick 属性（非推奨）</th><th class="px-4 py-2 font-medium">addEventListener（推奨）</th></tr></thead><tbody class="divide-y divide-slate-100"><tr><td class="px-4 py-2 font-mono text-xs">HTML と JS</td><td class="px-4 py-2">混ざって読みにくい</td><td class="px-4 py-2">分けて書ける</td></tr><tr><td class="px-4 py-2 font-mono text-xs">同じイベントの処理</td><td class="px-4 py-2">1つしか設定できない</td><td class="px-4 py-2">複数登録できる</td></tr><tr><td class="px-4 py-2 font-mono text-xs">関数の置き場所</td><td class="px-4 py-2">グローバルに置く必要がある</td><td class="px-4 py-2">自由に書ける</td></tr></tbody></table></div>
+            <p class="mt-5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 px-4 py-3 text-xs leading-relaxed"><code class="font-mono">onclick</code> / <code class="font-mono">onmouseover</code> / <code class="font-mono">onchange</code> など、<code class="font-mono">on</code> で始まる属性はすべて同じです。見かけたら、addEventListener に書き換えましょう。</p>
+        </section>
+
+        <!-- 確認ポイント -->
+        <section class="rounded-2xl bg-white p-6 shadow">
+            <h2 class="text-lg font-bold">確認ポイント</h2>
+            <p class="my-2 text-sm text-slate-400">ファイルを修正したら保存して、ブラウザを再読み込みしましょう。反映されないときはスーパーリロード！</p>
+            <ol class="mt-4 space-y-3">
+                <li class="flex gap-3">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sm font-bold text-sky-700">1</span>
+                    <p class="text-sm leading-relaxed">「+1 する」を押すたびに<strong>数字が増える</strong>。「リセット」で 0 に戻る</p>
+                </li>
+                <li class="flex gap-3">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sm font-bold text-sky-700">2</span>
+                    <p class="text-sm leading-relaxed">「アロー関数」「名前付き関数」のどちらを押しても、<strong>メッセージが表示</strong>される</p>
+                </li>
+                <li class="flex gap-3">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sm font-bold text-sky-700">3</span>
+                    <p class="text-sm leading-relaxed">枠にマウスを乗せると<strong>色と文字が変わり</strong>、外すと元に戻る</p>
+                </li>
+                <li class="flex gap-3">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sm font-bold text-sky-700">4</span>
+                    <p class="text-sm leading-relaxed">文字を入力すると、<strong>input は1文字ごと</strong>、<strong>change は Enter を押したとき</strong>に表示される</p>
+                </li>
+                <li class="flex gap-3">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sm font-bold text-sky-700">5</span>
+                    <p class="text-sm leading-relaxed">← → キーを押すと、<strong>丸が左右に動き</strong>、押したキー名が表示される</p>
+                </li>
+                <li class="flex gap-3">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sm font-bold text-sky-700">6</span>
+                    <p class="text-sm leading-relaxed">ボタンA・B・C を押すと、<strong>押したボタンの id</strong> が表示される</p>
+                </li>
+                <li class="flex gap-3">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sm font-bold text-sky-700">7</span>
+                    <p class="text-sm leading-relaxed">最後のボタンを押すと、<strong>回数が増え、色が切り替わる</strong></p>
+                </li>
+                <li class="flex gap-3">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sm font-bold text-sky-700">8</span>
+                    <p class="text-sm leading-relaxed">HTML ファイルに <code class="font-mono">onclick</code> が1つも書かれていない</p>
+                </li>
+            </ol>
+        </section>
+    </main>
+
+    <script src="js/basic.js"></script>
+</body>
+
+</html>
